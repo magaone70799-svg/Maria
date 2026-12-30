@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6dbe8"><title>Для Марии · наша история</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142444"><title>С Новым годом, Мария!</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#543344;--muted:#80596c;--rose:#a84e77;--line:#dfafc3;--paper:#fff8f8}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 10% 12%,#fff5e8,transparent 42%),radial-gradient(ellipse at 90% 15%,#e9dafa,transparent 44%),radial-gradient(ellipse at 50% 95%,#f0c5d8,transparent 65%),#f9e3ed}
@@ -124,11 +124,74 @@ dialog::backdrop{background:#35263877}dialog h2{font-size:30px}dialog p{font-siz
 .still *, .still *:before,.still *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .still .petals,.still .celebration,.still #stars:after{display:none}
 @media(max-width:600px){.for-label{display:none}.header-actions{gap:5px}.sound-toggle{padding:6px 8px}.botanical{opacity:.5;width:65px}.journey{padding:30px 14px}.postcards{gap:9px}.postcard{padding:5px 5px 8px}.postcard figcaption{display:block}.postcard span{display:block;margin-top:3px}}
+
+/* Новогодняя ночь */
+body{background:radial-gradient(ellipse at 15% 15%,#304b73,transparent 45%),radial-gradient(ellipse at 85% 75%,#35436e,transparent 48%),linear-gradient(145deg,#101d39,#21375a);background-attachment:fixed}
+body:before{opacity:.25}
+header,.foot{color:#dbe9ff}
+.brand .seal{color:#ffdc91;border-color:#94b1d0;background:#263f61}
+.frame{background:linear-gradient(150deg,#edf7ff,#e6eaff 65%,#f8e6f4);border-color:#9bbbdc;box-shadow:0 20px 70px #080f2b66}
+.hero{background:radial-gradient(ellipse at 50% 25%,#fff9f3,transparent 65%)}
+.holiday-scene{position:relative;z-index:1;order:0;display:block;width:min(760px,100%);height:auto;margin:0 auto 15px;border-radius:22px;box-shadow:0 8px 26px #243c6350;overflow:hidden}
+.hero .eyebrow{order:1;color:#76518d}
+.hero h1{order:2;color:#253f73;font-family:Georgia,serif;font-style:normal;font-size:clamp(38px,6.6vw,76px);margin:8px 0 12px}
+.hero .lead{order:3;color:#4c6082}
+.hero .hero-art{order:4;width:min(250px,65%);margin:8px 0 0}
+.hero .primary{order:5}
+.hero .botanical,.hero .petals{display:none}
+.primary{background:linear-gradient(135deg,#446da8,#3c528a);border-color:#3a548a;box-shadow:0 7px 18px #3b568e40}
+.snowfall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}
+.snowflake{position:absolute;top:-30px;color:#e3f5ff;opacity:0;text-shadow:0 0 7px #b5dfff88;animation:snowDrift var(--duration) linear var(--delay) infinite}
+@keyframes snowDrift{0%{transform:translate(0,-35px) rotate(0);opacity:0}8%{opacity:var(--alpha)}90%{opacity:var(--alpha)}100%{transform:translate(var(--wind),110vh) rotate(180deg);opacity:0}}
+.firework{transform-box:fill-box;transform-origin:center;animation:fireGlow 4s ease-in-out infinite}
+.firework.second{animation-delay:-2s}
+@keyframes fireGlow{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+.scene-light{animation:lightBlink 2s ease-in-out infinite alternate}
+@keyframes lightBlink{from{opacity:.65}to{opacity:1}}
+.still .snowfall{display:none}
+@media(max-width:600px){.hero{padding:16px 12px 26px}.holiday-scene{border-radius:16px;margin-bottom:12px}.hero h1{font-size:clamp(34px,9vw,54px)}.hero .hero-art{width:min(185px,55%)}}
+
 </style></head>
-<body><div class="wrap">
+<body>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+<div class="wrap">
 <header><div class="brand"><span class="seal">♡</span> Личная открытка</div><div class="header-actions"><span class="for-label">Для Марии</span><button class="sound-toggle" id="motion" aria-pressed="false" aria-label="Отключить анимации">✧ Эффекты</button><button class="sound-toggle" id="sound" aria-pressed="false" aria-label="Включить музыку">♫ Звук</button></div></header>
 <main class="frame">
 <section class="stage hero" id="intro">
+<svg class="holiday-scene" viewBox="0 0 760 310" role="img" aria-label="Новогодняя ночь с заснеженной ёлкой, салютами и подарками">
+<defs>
+<linearGradient id="winterSky" x2=".8" y2="1"><stop stop-color="#101c40"/><stop offset=".6" stop-color="#294f79"/><stop offset="1" stop-color="#779bc5"/></linearGradient>
+<linearGradient id="fir" x2="1" y2="1"><stop stop-color="#398e86"/><stop offset="1" stop-color="#13505d"/></linearGradient>
+<linearGradient id="snowHill" x2=".2" y2="1"><stop stop-color="#f0f9ff"/><stop offset="1" stop-color="#aac9e9"/></linearGradient>
+<g id="burst" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+<g id="ray"><path d="M0 -9Q-3 -27 0 -49"/><circle cy="-55" r="2" fill="currentColor" stroke="none"/></g>
+<use href="#ray" transform="rotate(20)"/><use href="#ray" transform="rotate(40)"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(80)"/><use href="#ray" transform="rotate(100)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(140)"/><use href="#ray" transform="rotate(160)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(200)"/><use href="#ray" transform="rotate(220)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(260)"/><use href="#ray" transform="rotate(280)"/><use href="#ray" transform="rotate(300)"/><use href="#ray" transform="rotate(320)"/><use href="#ray" transform="rotate(340)"/>
+</g>
+<g id="pine">
+<path d="M-7 0h14v-34H-7z" fill="#795b53"/>
+<path d="M0 -167L-34 -107h16l-37 48h23L-67 -15Q0 3 67 -15L32 -59h23l-37 -48h16z" fill="url(#fir)" stroke="#276b70" stroke-width="1.5"/>
+<g fill="#e1f3ff"><path d="M0 -167l-23 42 17 -8 9 5 17 -8z"/><path d="M-18 -107l-24 34 22 -6 15 5 22 -8 17 4 -16 -22 -12 7 -12 -5z"/><path d="M-32 -59l-24 32 25 -6 19 5 19 -8 17 5 22 -6 -14 -22 -18 6 -19 -4 -16 5z"/></g>
+<g class="scene-light" fill="#ffda88"><circle cx="-13" cy="-105" r="3.5"/><circle cx="10" cy="-89" r="3.5"/><circle cx="-27" cy="-64" r="4"/><circle cx="27" cy="-57" r="4"/><circle cx="-8" cy="-43" r="4"/><circle cx="41" cy="-23" r="4"/><circle cx="-39" cy="-22" r="4"/></g>
+<g fill="#f29cb6"><circle cx="6" cy="-119" r="4"/><circle cx="-8" cy="-75" r="4"/><circle cx="15" cy="-36" r="4"/></g>
+</g>
+<g id="present"><rect x="-20" y="-28" width="40" height="28" rx="3" fill="currentColor"/><rect x="-23" y="-33" width="46" height="9" rx="2" fill="currentColor"/><path d="M-4 -33h8V0h-8z" fill="#ffe1a3"/><path d="M0 -33q-23 -5 -12 -13 8 -3 12 13 4 -16 12 -13 11 8 -12 13" fill="none" stroke="#ffe1a3" stroke-width="3"/></g>
+</defs>
+<rect width="760" height="310" rx="22" fill="url(#winterSky)"/>
+<g fill="#d9eeff" opacity=".8"><circle cx="45" cy="33" r="2"/><circle cx="116" cy="59" r="2.5"/><circle cx="183" cy="28" r="2"/><circle cx="225" cy="83" r="1.8"/><circle cx="280" cy="32" r="2"/><circle cx="332" cy="69" r="2.5"/><circle cx="390" cy="25" r="2"/><circle cx="441" cy="112" r="2"/><circle cx="478" cy="31" r="2"/><circle cx="549" cy="60" r="2"/><circle cx="597" cy="21" r="2.5"/><circle cx="688" cy="52" r="2"/><circle cx="728" cy="111" r="2"/><circle cx="306" cy="129" r="2"/></g>
+<g transform="translate(260 92)"><g class="firework" style="color:#ffcf80"><use href="#burst"/></g></g>
+<g transform="translate(470 69) scale(.8)"><g class="firework second" style="color:#f2a9ce"><use href="#burst"/></g></g>
+<g transform="translate(645 113) scale(.55)"><g class="firework second" style="color:#a7e4ff"><use href="#burst"/></g></g>
+<path d="M0 217Q85 175 180 214T375 204 560 219 760 197V310H0z" fill="#88a8ce"/>
+<use href="#pine" transform="translate(44 246) scale(.57)"/><use href="#pine" transform="translate(698 244) scale(.65)"/>
+<path d="M0 245Q110 218 210 244T420 238 600 246 760 232V310H0z" fill="url(#snowHill)"/>
+<use href="#pine" transform="translate(120 268) scale(1.15)"/>
+<path d="M120 59l4 10 11 1 -8 8 2 11 -9 -6 -10 6 3 -11 -8 -8 11 -1z" fill="#ffdb8d" stroke="#fff1bc" stroke-width="1.4"/>
+<use href="#present" transform="translate(181 281) scale(.85)" style="color:#df799f"/>
+<use href="#present" transform="translate(86 286) scale(.74)" style="color:#537fb9"/>
+<use href="#present" transform="translate(212 287) scale(.57)" style="color:#6eaaa8"/>
+<path d="M0 290Q150 276 300 292T570 286 760 282V310H0z" fill="#e7f4ff" opacity=".8"/>
+</svg>
+
 <div class="petals" id="petals" aria-hidden="true"></div>
 <svg class="botanical bot-left" viewBox="0 0 160 180" aria-hidden="true"><use href="#sprig"/></svg>
 <svg class="botanical bot-right" viewBox="0 0 160 180" aria-hidden="true"><defs><g id="sprig"><g fill="none" stroke="#a4a185" stroke-width="2"><path d="M75 179Q72 100 33 33M75 179Q91 95 120 56M75 179Q41 131 15 108"/></g><g fill="#b5b69a"><ellipse cx="57" cy="104" rx="8" ry="20" transform="rotate(-39 57 104)"/><ellipse cx="90" cy="118" rx="8" ry="20" transform="rotate(39 90 118)"/></g><g fill="#eab0c6" stroke="#d594b1" stroke-width=".8"><g transform="translate(33 33)"><ellipse cy="-11" rx="7" ry="13"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(60)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(120)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(180)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(240)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(300)"/><circle r="4" fill="#d6aa70"/></g><g transform="translate(120 56) scale(.8)"><ellipse cy="-11" rx="7" ry="13"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(60)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(120)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(180)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(240)"/><ellipse cy="-11" rx="7" ry="13" transform="rotate(300)"/><circle r="4" fill="#d6aa70"/></g></g></g></defs><use href="#sprig"/></svg>
@@ -177,8 +240,8 @@ dialog::backdrop{background:#35263877}dialog h2{font-size:30px}dialog p{font-siz
 <path d="M60 92q-9-5-13-15-3 13 8 24" fill="url(#goat)" stroke="#795b54" stroke-width="1.3"/><path d="M74 98q11-14 24-18" fill="none" stroke="#e0bdb0" stroke-width="3" stroke-linecap="round"/>
 <g fill="none" stroke="#a27e6d" stroke-width="1.2" stroke-linecap="round"><path d="M111 14l8 3M109 22l8 3M109 30l8 3M131 17l7 3M126 25l7 3M92 88q-9 4-15 12"/></g>
 </g><rect x="15" y="8" width="410" height="196" filter="url(#paperGrain)" mask="url(#grainMask)" opacity=".055" style="mix-blend-mode:multiply;pointer-events:none"/></svg>
-<h1>Для Марии</h1>
-<p class="lead">Когда-то мы встретились на сайте знакомств. Кто бы знал, что спустя пять лет я захочу сказать тебе кое-что особенное.</p>
+<h1>С Новым годом, Мария!</h1>
+<p class="lead">Пусть новый год принесёт тебе столько же тепла и радости, сколько ты даришь мне. У меня есть для тебя маленький праздничный подарок.</p>
 <button class="primary" id="start">Открыть нашу историю ✨</button>
 </section>
 <section class="stage" id="stars" hidden>
@@ -243,7 +306,8 @@ dialog::backdrop{background:#35263877}dialog h2{font-size:30px}dialog p{font-siz
 <p class="sub">Я хотел, чтобы ты прочитала это.</p><button class="primary" id="openLetter">Открыть письмо</button>
 </div>
 <article class="letter" id="letter" hidden tabindex="-1">
-<p>Мария,</p>
+<p>Мария, с Новым годом!</p>
+<p>Желаю тебе вдохновения, ярких путешествий, исполнения мечт и побольше поводов улыбаться. Пусть в новом году у тебя всё получается, а я надеюсь стать частью ещё многих твоих счастливых дней.</p>
 <p>Пять лет назад мы встретились на сайте знакомств. Ты в Улан-Удэ, я в Каспийске. Между нами около 7000 километров, и всё же за эти годы ты стала для меня очень близким человеком.</p>
 <p>Особенно я ценю твою жизнерадостность и то тепло, которым ты делишься со мной. Даже на таком расстоянии я чувствую, сколько в тебе света. Мне очень дорого это чувство рядом с тобой.</p>
 <p>Мне нравится думать о нас как о золотистом ретривере и горном туре. У каждого свой характер, свой мир, а между нами столько общего. Мы оба любим аниме, и мне хочется ещё долго узнавать твой мир, в том числе тот, который ты создаёшь в косплее.</p>
@@ -429,4 +493,17 @@ else{
   master.gain.setTargetAtTime(document.hidden?0:.24,audioContext.currentTime,.2);
  });
 }
-</script></body></html>
+</script><script>
+for(let i=0;i<48;i++){
+ const flake=document.createElement('span');flake.className='snowflake';
+ flake.textContent=i%4===0?'❄':'•';
+ flake.style.left=(Math.random()*100)+'%';
+ flake.style.fontSize=(8+Math.random()*15)+'px';
+ flake.style.setProperty('--duration',(10+Math.random()*15)+'s');
+ flake.style.setProperty('--delay',(-Math.random()*25)+'s');
+ flake.style.setProperty('--wind',(-65+Math.random()*130)+'px');
+ flake.style.setProperty('--alpha',(.3+Math.random()*.55).toFixed(2));
+ document.getElementById('snowfall').appendChild(flake);
+}
+</script>
+</body></html>
